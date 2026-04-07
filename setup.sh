@@ -65,6 +65,35 @@ for pkg in "${PACKAGES[@]}"; do
   success "✓ $pkg"
 done
 
+# ── 4. docs-mcp-server（任意 — npm がなければスキップ） ──────────────────────
+echo -e "\n${BOLD}▶ Step 4: docs-mcp-server のセットアップ（任意）${RESET}"
+TOOLS_DIR="$HOME/tools"
+MCP_SERVER_DIR="$TOOLS_DIR/docs-mcp-server"
+
+if ! command -v npm &>/dev/null; then
+  warn "npm が見つかりません。docs-mcp-server をスキップします"
+elif [ -d "$MCP_SERVER_DIR" ]; then
+  info "docs-mcp-server は導入済みです。更新します..."
+  git -C "$MCP_SERVER_DIR" pull --quiet && \
+    npm --prefix "$MCP_SERVER_DIR" install --silent && \
+    npm --prefix "$MCP_SERVER_DIR" run build --silent && \
+    success "✓ docs-mcp-server を更新しました" || \
+    warn "更新に失敗しました。手動で確認してください: $MCP_SERVER_DIR"
+else
+  info "docs-mcp-server をインストールしています..."
+  mkdir -p "$TOOLS_DIR"
+  if git clone https://github.com/glkt3912/docs-mcp-server.git "$MCP_SERVER_DIR" --quiet && \
+     npm --prefix "$MCP_SERVER_DIR" install --silent && \
+     npm --prefix "$MCP_SERVER_DIR" run build --silent; then
+    success "✓ docs-mcp-server を $MCP_SERVER_DIR にインストールしました"
+  else
+    warn "docs-mcp-server のインストールに失敗しました。後で手動でセットアップできます:"
+    warn "  git clone https://github.com/glkt3912/docs-mcp-server.git ~/tools/docs-mcp-server"
+    warn "  cd ~/tools/docs-mcp-server && npm install && npm run build"
+    rm -rf "$MCP_SERVER_DIR" 2>/dev/null || true
+  fi
+fi
+
 # ── 完了 ──────────────────────────────────────────────────────────────────────
 echo ""
 echo -e "${GREEN}${BOLD}セットアップ完了！${RESET}"

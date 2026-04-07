@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "docs": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["-c", "node \"$HOME/tools/docs-mcp-server/build/index.js\""],
+      "env": {
+        "LOCAL_MODE": "false",
+        "GITHUB_OWNER": "glkt3912",
+        "GITHUB_REPO": "term-ide-config",
+        "GITHUB_BRANCH": "main",
+        "DOCS_BASE_PATH": "./docs",
+        "FALLBACK_TO_LOCAL": "false"
+      }
+    }
+  }
+}

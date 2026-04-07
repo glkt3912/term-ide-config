@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-04-07",
+  "documents": [
+    {
+      "id": "overview",
+      "path": "docs/overview.md",
+      "title": "term-ide-config 概要",
+      "description": "IDEに頼らずターミナルで開発を完結させるための設定リポジトリの目的・背景・含まれるツール群・ディレクトリ構造",
+      "tags": ["概要", "ターミナル", "IDE代替"],
+      "industry": ["IT"],
+      "topics": ["Warp", "yazi", "lazygit", "stow", "GNU stow", "ターミナル完結"],
+      "updatedAt": "2026-04-07"
+    },
+    {
+      "id": "setup",
+      "path": "docs/setup.md",
+      "title": "セットアップ",
+      "description": "新しいMacでのクローン・setup.sh実行・yazi cd連携の設定・シンボリックリンク確認・トラブルシューティング",
+      "tags": ["セットアップ", "環境構築", "インストール"],
+      "industry": ["IT"],
+      "topics": ["setup.sh", "stow", "brew bundle", "docs-mcp-server", "シンボリックリンク"],
+      "updatedAt": "2026-04-07"
+    },
+    {
+      "id": "yazi",
+      "path": "docs/yazi.md",
+      "title": "yazi — TUI ファイルマネージャー",
+      "description": "yazi の起動方法・キーマップ一覧（ナビゲーション・ファイル操作・選択・検索・タブ）・設定ファイル（yazi.toml / keymap.toml）・ファイルを開く動作",
+      "tags": ["yazi", "ファイルマネージャー", "TUI", "キーマップ"],
+      "industry": ["IT"],
+      "topics": ["yy関数", "cd連携", "yazi.toml", "keymap.toml", "vi-motion", "zoxide連携", "fd検索"],
+      "updatedAt": "2026-04-07"
+    },
+    {
+      "id": "lazygit",
+      "path": "docs/lazygit.md",
+      "title": "lazygit — TUI Git クライアント",
+      "description": "lazygit の起動・画面構成・パネル別キー操作（Files/Branches/Commits/Stash）・git-delta連携・設定のポイント",
+      "tags": ["lazygit", "Git", "TUI", "キーマップ"],
+      "industry": ["IT"],
+      "topics": ["git-delta", "ステージング", "コミット", "ブランチ", "stash", "リベース", "cherry-pick", "config.yml"],
+      "updatedAt": "2026-04-07"
+    },
+    {
+      "id": "warp",
+      "path": "docs/warp.md",
+      "title": "Warp ワークフロー",
+      "description": "Warpカスタムワークフローの管理方法・yamlファイルの形式・サンプル（SSD確認/プロジェクト移動/git log）・追加手順・Git管理の対象外ファイル",
+      "tags": ["Warp", "ワークフロー", "ターミナル"],
+      "industry": ["IT"],
+      "topics": ["workflows", "yaml", "パラメータ化", "Ctrl+Shift+R", ".gitignore"],
+      "updatedAt": "2026-04-07"
+    }
+  ]
+}
