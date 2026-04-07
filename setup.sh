@@ -60,7 +60,7 @@ fi
 
 # ── 2. Brewfile ───────────────────────────────────────────────────────────────
 echo -e "\n${BOLD}▶ Step 2: ツールのインストール${RESET}"
-brew bundle --file="$REPO_DIR/Brewfile" --no-lock
+brew bundle --file="$REPO_DIR/Brewfile"
 success "インストール完了"
 
 # ── 3. シンボリックリンクを作成 ───────────────────────────────────────────────
