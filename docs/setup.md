@@ -27,8 +27,8 @@ bash setup.sh
 | ステップ | 内容 |
 |---------|------|
 | Homebrew 確認 | 未インストールの場合はインストール |
-| brew bundle | yazi / lazygit / stow / git-delta をインストール |
-| stow | yazi・lazygit・warp の設定をホームへリンク |
+| brew bundle | yazi / lazygit / git-delta をインストール |
+| ln -s | yazi・lazygit・warp の設定をホームへリンク |
 | docs-mcp-server | `~/tools/docs-mcp-server/` にクローン＆ビルド |
 
 ### 3. yazi の cd 連携を .zshrc に追加
@@ -63,21 +63,18 @@ bash setup.sh   # 差分だけ再リンク
 
 ## トラブルシューティング
 
-### stow で衝突エラーが出る
-
-既存の設定ファイルと衝突している場合:
+### 既存ファイルと衝突する
 
 ```bash
 bash setup.sh --force
 ```
 
-`--force` は既存ファイルを dotfiles に取り込んでから restow する。
-
-### 特定のパッケージだけ再リンクする
+### 特定のリンクだけ張り直す
 
 ```bash
-stow --dir=~/term-ide-config --target=$HOME --restow yazi
-stow --dir=~/term-ide-config --target=$HOME --restow lazygit
+ln -sf ~/term-ide-config/.config/lazygit ~/.config/lazygit
+ln -sf ~/term-ide-config/.config/yazi    ~/.config/yazi
+ln -sf ~/term-ide-config/.warp/workflows ~/.warp/workflows
 ```
 
 ### docs-mcp-server のビルドに失敗する

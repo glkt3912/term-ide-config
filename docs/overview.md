@@ -27,9 +27,9 @@ term-ide-config/
 ├── setup.sh                    # セットアップスクリプト
 ├── Brewfile                    # インストールするツール一覧
 ├── docs/                       # このドキュメント群
-├── yazi/.config/yazi/          # yazi 設定（stow → ~/.config/yazi/）
-├── lazygit/.config/lazygit/    # lazygit 設定（stow → ~/.config/lazygit/）
-└── warp/.warp/workflows/       # Warp ワークフロー（stow → ~/.warp/workflows/）
+├── .config/lazygit/            # lazygit 設定 → ~/.config/lazygit/
+├── .config/yazi/               # yazi 設定   → ~/.config/yazi/
+└── .warp/workflows/            # Warp ワークフロー → ~/.warp/workflows/
 ```
 
 ## 関連ドキュメント

@@ -7,7 +7,7 @@
 # =============================================================================
 set -euo pipefail
 
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FORCE=false
 
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'
@@ -16,7 +16,6 @@ BLUE='\033[0;34m'; BOLD='\033[1m'; RESET='\033[0m'
 info()    { echo -e "${BLUE}[INFO]${RESET}  $*"; }
 success() { echo -e "${GREEN}[OK]${RESET}    $*"; }
 warn()    { echo -e "${YELLOW}[WARN]${RESET}  $*"; }
-error()   { echo -e "${RED}[ERROR]${RESET} $*" >&2; }
 
 for arg in "$@"; do
   case "$arg" in
@@ -26,6 +25,27 @@ for arg in "$@"; do
       exit 0 ;;
   esac
 done
+
+# シンボリックリンク作成ヘルパー
+# 既存ファイルがある場合: --force なら上書き、なければスキップ
+link() {
+  local src="$1" dst="$2"
+  mkdir -p "$(dirname "$dst")"
+  if [ -L "$dst" ]; then
+    ln -sf "$src" "$dst"   # すでにリンクなら常に更新
+    success "✓ $dst"
+  elif [ -e "$dst" ]; then
+    if [ "$FORCE" = true ]; then
+      ln -sf "$src" "$dst"
+      success "✓ $dst (上書き)"
+    else
+      warn "スキップ: $dst が既に存在します（--force で上書き）"
+    fi
+  else
+    ln -s "$src" "$dst"
+    success "✓ $dst"
+  fi
+}
 
 # ── 1. Homebrew ───────────────────────────────────────────────────────────────
 echo -e "\n${BOLD}▶ Step 1: Homebrew の確認${RESET}"
@@ -40,30 +60,15 @@ fi
 
 # ── 2. Brewfile ───────────────────────────────────────────────────────────────
 echo -e "\n${BOLD}▶ Step 2: ツールのインストール${RESET}"
-brew bundle --file="$DOTFILES_DIR/Brewfile" --no-lock
+brew bundle --file="$REPO_DIR/Brewfile" --no-lock
 success "インストール完了"
 
-# ── 3. stow でシンボリックリンクを作成 ────────────────────────────────────────
+# ── 3. シンボリックリンクを作成 ───────────────────────────────────────────────
 echo -e "\n${BOLD}▶ Step 3: 設定ファイルをリンク${RESET}"
 
-PACKAGES=(yazi lazygit warp)
-
-for pkg in "${PACKAGES[@]}"; do
-  pkg_dir="$DOTFILES_DIR/$pkg"
-  [ -d "$pkg_dir" ] || { warn "$pkg/ が見つかりません。スキップ"; continue; }
-
-  if [ "$FORCE" = true ]; then
-    stow --dir="$DOTFILES_DIR" --target="$HOME" --adopt "$pkg" 2>/dev/null || true
-    stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$pkg"
-  else
-    if ! stow --dir="$DOTFILES_DIR" --target="$HOME" --simulate "$pkg" 2>/dev/null; then
-      warn "$pkg: 衝突あり。--force オプションで上書きできます"
-      continue
-    fi
-    stow --dir="$DOTFILES_DIR" --target="$HOME" "$pkg"
-  fi
-  success "✓ $pkg"
-done
+link "$REPO_DIR/.config/lazygit" "$HOME/.config/lazygit"
+link "$REPO_DIR/.config/yazi"    "$HOME/.config/yazi"
+link "$REPO_DIR/.warp/workflows" "$HOME/.warp/workflows"
 
 # ── 4. docs-mcp-server（任意 — npm がなければスキップ） ──────────────────────
 echo -e "\n${BOLD}▶ Step 4: docs-mcp-server のセットアップ（任意）${RESET}"
@@ -99,7 +104,7 @@ echo ""
 echo -e "${GREEN}${BOLD}セットアップ完了！${RESET}"
 echo ""
 echo "  yazi  : yy コマンドで起動（終了後に cd）"
-echo "  lazygit: lg または lazygit コマンドで起動"
+echo "  lazygit: lazygit コマンドで起動"
 echo ""
 echo "  ※ yy 関数は ~/.zshrc に追加してください:"
 echo '    yy() {'
