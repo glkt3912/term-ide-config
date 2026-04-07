@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+._*
+
+# Warp — 認証情報・内部設定は除外
+.warp/launch_configurations/
+.warp/.config
+.warp/keybindings.yaml
+
+# バックアップ
+*.backup
+*.bak
